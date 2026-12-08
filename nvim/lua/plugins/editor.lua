@@ -94,13 +94,20 @@ return {
           yaml            = { "prettier" },
           markdown        = { "prettier" },
           graphql         = { "prettier" },
-          python          = { "black", "autopep8", stop_after_first = true },
+          python          = { "black", "autopep8", "ruff_format", stop_after_first = true },
           lua             = { "stylua" },
         },
-        format_on_save = {
-          timeout_ms   = 500,
-          lsp_format = "fallback",
+        formatters = {
+          ruff_format = {
+            command = require("conform.util").find_executable({ ".venv/bin/ruff" }, "ruff"),
+          },
         },
+        format_on_save = function(bufnr)
+          return {
+            timeout_ms = vim.bo[bufnr].filetype == "python" and 3000 or 500,
+            lsp_format = "fallback",
+          }
+        end,
       })
     end,
   },

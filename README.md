@@ -31,7 +31,7 @@ ln -s ~/code/fluffy-potato/hammerspoon    ~/.hammerspoon
 | tree-sitter CLI 0.26.1+ | `brew install tree-sitter-cli` (Treesitter parsers) |
 | ripgrep | `brew install ripgrep` (Telescope live grep) |
 | prettier / eslint_d | `npm i -g prettier prettier_d_slim eslint_d` |
-| black / autopep8 | `pip3 install black autopep8` (Python fmt) |
+| Ruff | `:MasonInstall ruff` in Neovim or `brew install ruff` (Python formatting) |
 | tpm | auto-installed by `install.sh` |
 | [Nerd Font](https://www.nerdfonts.com/) | auto-installed by `install.sh` (JetBrainsMono) |
 
@@ -41,7 +41,7 @@ After opening nvim, run `:Mason` to install LSP servers. Recommended: `ts_ls`, `
 
 `<leader>` is Space. On macOS terminals, Alt mappings require Option to send Meta/Esc.
 ESLint diagnostics use the native LSP; ALE is disabled to avoid duplicate checks.
-Python formatting uses Black, or autopep8 if Black is unavailable.
+Python files format on save using the first available formatter in this order: Black, autopep8, Ruff. Ruff uses the project's `.venv` when it contains Ruff.
 
 ### Key bindings
 
@@ -62,7 +62,7 @@ Python formatting uses Black, or autopep8 if Black is unavailable.
 | `[d` / `]d` | Previous/next diagnostic |
 | `<C-h/j/k/l>` | Navigate Neovim/tmux panes |
 | `<M-h/j/k/l>` | Move text (Alt/Option as Meta) |
-| `<M-y>` | Accept Copilot suggestion (Tab stays with completion/snippets) |
+| `<Tab>` | Select the next completion, accept a visible Copilot suggestion, or advance a snippet |
 | `<leader>tp` / `<leader>tl` | Previous/next tab |
 | `<leader>ww` | Next window |
 | `<leader>f` | Format with Conform |

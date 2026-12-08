@@ -146,17 +146,13 @@ echo ""
 echo "  Checking Python tools..."
 echo ""
 
-if command -v pip3 &>/dev/null; then
-  for pkg in black autopep8; do
-    if pip3 show "$pkg" &>/dev/null 2>&1; then
-      info "$pkg already installed"
-    else
-      info "Installing $pkg..."
-      run "pip3 install $pkg"
-    fi
-  done
+if command -v ruff &>/dev/null; then
+  info "ruff already installed"
+elif command -v brew &>/dev/null; then
+  info "Installing Ruff..."
+  run "brew install ruff"
 else
-  warn "pip3 not found — skipping Python formatters (black, autopep8)"
+  warn "Homebrew not found — install Ruff with :MasonInstall ruff in Neovim"
 fi
 
 # ─── Tmux plugin manager ──────────────────────────────────────────────────────

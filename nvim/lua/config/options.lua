@@ -65,7 +65,7 @@ opt.wildignore:append("*/tmp/*,*.so,*.swp,*.zip,*.jpg,*.png,*.gif,*.jpeg,.DS_Sto
 -- Reserve Ctrl+h/j/k/l for window navigation.
 vim.g.move_key_modifier = "A"
 vim.g.move_key_modifier_visualmode = "A"
--- Let nvim-cmp own Tab; Copilot acceptance is mapped separately.
+-- The nvim-cmp Tab mapping handles Copilot suggestions.
 vim.g.copilot_no_tab_map = true
 vim.g.EasyMotion_leader_key = ","
 vim.g.rustfmt_autosave = 1

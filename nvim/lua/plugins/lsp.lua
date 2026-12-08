@@ -32,6 +32,7 @@ return {
           "html",    -- HTML
           "eslint",  -- ESLint via LSP
           "lua_ls",  -- Lua
+          "pyright", -- Python
         },
         -- Servers are configured and enabled explicitly below.
         automatic_enable = false,
@@ -105,6 +106,19 @@ return {
 
       vim.lsp.config("eslint", { capabilities = capabilities })
       vim.lsp.enable("eslint")
+
+      vim.lsp.config("pyright", {
+        capabilities = capabilities,
+        before_init = function(_, config)
+          if config.root_dir then
+            local python = vim.fs.joinpath(config.root_dir, ".venv", "bin", "python")
+            if vim.fn.executable(python) == 1 then
+              config.settings.python.pythonPath = python
+            end
+          end
+        end,
+      })
+      vim.lsp.enable("pyright")
     end,
   },
 

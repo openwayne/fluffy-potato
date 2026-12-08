@@ -37,6 +37,12 @@ return {
           ["<Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
               cmp.select_next_item()
+              return
+            end
+
+            local copilot_keys = vim.fn["copilot#Accept"]("")
+            if copilot_keys ~= "" then
+              vim.api.nvim_feedkeys(copilot_keys, "in", false)
             elseif luasnip.expand_or_jumpable() then
               luasnip.expand_or_jump()
             else
